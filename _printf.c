@@ -34,6 +34,7 @@ int _printf(const char *format, ...)
 			else
 			{
 				write(1, "*** Unknown flag ***", 20);
+				printsum += 20;
 				i++;
 			}
 		}
