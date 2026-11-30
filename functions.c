@@ -4,10 +4,15 @@ int print_string(va_list args)
 {
 	char *str;
 	int len;
-	str = va_arg(args,char *);
+
+	str = va_arg(args, char *);
+	if (str == NULL)
+	{
+		str = "(null)";
+	}
 
 	len = _strlen(str);
-	return(write(1,str,len));
+	return (write(1, str, len));
 }
 
 int print_c(va_list args)
@@ -16,9 +21,10 @@ int print_c(va_list args)
 	return(write(1,&c,1));
 }
 
-int print_percent(va_list args __attribute__((unused)))
+int print_percent(va_list args)
 {
- return write(1,"%",1);
+ (void) args;
+	return write(1,"%",1);
 }
 
 int print_integer(va_list args __attribute__((unused)))
