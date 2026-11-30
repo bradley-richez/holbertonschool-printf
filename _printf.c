@@ -5,16 +5,12 @@
 
 
 #include <stdio.h>
-/**
- *
- */
 
 int _printf(const char *format, ...)
 {
   int i = 0;
   va_list args; 
   int text = 0;
-  int tmp;
 
   if (format == NULL)
   {
@@ -34,7 +30,7 @@ int _printf(const char *format, ...)
       if (get_specifier(&format[i + 1]) != NULL)
       {
         text += get_specifier(&format[i + 1])(args);
-        i+= 1;
+        i+= 2;
       } else 
       {
         text += write(1,&format[i],1);
