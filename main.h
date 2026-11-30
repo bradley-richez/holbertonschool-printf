@@ -2,29 +2,44 @@
 #define MAIN_H
 
 #include <stdarg.h>
-#include <stddef.h>
-#include <unistd.h>
+
+/* structs */
 /**
- * struct specifier - Struct specifier + function
- * @spe: specifier
- * @f: function
+ *
  */
+typedef struct dispatcher 
+{
+	char flag;
+	int (*handler)(va_list, int);
+} dispatcher_t;
 
-typedef struct specifier {
-	char *spe;
-	int (*f)(va_list);
-}specifier_t;
-
-
-int _strlen(char *s);
+/* prototypes */
+/* _printf.c */
 
 int _printf(const char *format, ...);
 
-int (*get_specifier(const char *s))(va_list);
+/* dispatcher.c */
 
-int print_string(va_list args);
-int print_c(va_list args);
-int print_integer(va_list args);
-int print_decimal(va_list args);
-int print_percent(va_list args);
+int (*dispatcher(char s))(va_list, int);
+
+/* handler.c */
+
+int case_c(va_list args, int sum);
+
+int case_str(va_list args, int sum);
+
+int case_per(va_list args, int sum);
+
+int case_int(va_list args, int sum);
+
+/* support_functions.c */
+
+int _strlen(char *s);
+
+char *_itoa(int num, int len);
+
+void _rev_string(char *s);
+
+int itoa_len(int num);
+
 #endif
