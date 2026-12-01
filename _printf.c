@@ -4,7 +4,11 @@
 #include "main.h"
 
 /**
+ * _printf - prints
+ * @format: string given as a parametter
+ * @...: variadic function indicator
  *
+ * Return: Returns the number of printed characters
  */
 int _printf(const char *format, ...)
 {
@@ -12,13 +16,13 @@ int _printf(const char *format, ...)
 	dispatcher_t flag;
 	int printsum = 0;
 	int i;
+	int nullflag;
 
 	if (format == NULL)
-	{
-		write(1,"\n",1);
-		printsum++;
-		return (printsum);
-	}
+        return (-1);
+	nullflag = null_flag(format);
+	if (nullflag == 1)
+		return (-1);
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
@@ -26,16 +30,15 @@ int _printf(const char *format, ...)
 		{
 			flag.flag = format[i + 1];
 			flag.handler = dispatcher(flag.flag);
-			if (flag.handler != NULL)
-			{
+            if (flag.handler != NULL)
+            {
 				printsum = flag.handler(args, printsum);
 				i++;
-			}
+            }
 			else
 			{
-				write(1, "*** Unknown flag ***", 20);
-				printsum += 20;
-				i++;
+				write(1, &format[i], 1);
+				printsum++;
 			}
 		}
 		else
@@ -44,8 +47,6 @@ int _printf(const char *format, ...)
 			printsum++;
 		}
 	}
-	write(1,"\n", 1);
-	printsum++;
 	va_end(args);
 	return (printsum);
 }

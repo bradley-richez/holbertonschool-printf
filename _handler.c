@@ -4,7 +4,11 @@
 #include "main.h"
 
 /**
+ * case_c - Handles case flag c in our printf
+ * @args: list of arguments given as parametters
+ * @sum: sum of printed characters before the call
  *
+ * Return: Returns the sum of printed characters after the call
  */
 int case_c(va_list args, int sum)
 {
@@ -17,7 +21,11 @@ int case_c(va_list args, int sum)
 }
 
 /**
+ * case_str - Handles case flag c in our printf
+ * @args: list of arguments given as parametters
+ * @sum: sum of printed characters before the call
  *
+ * Return: Returns the sum of printed characters after the call
  */
 int case_str(va_list args, int sum)
 {
@@ -25,6 +33,12 @@ int case_str(va_list args, int sum)
 	int len;
 
 	str = va_arg(args, char *);
+    if (str == NULL)
+    {
+        write(1, "(null)", 6);
+        sum += 6;
+        return (sum);
+    }
 	len = _strlen(str);
 	write(1, str, len);
 	sum += len;
@@ -32,9 +46,13 @@ int case_str(va_list args, int sum)
 }
 
 /**
+ * case_per - Handles case flag c in our printf
+ * @args: list of arguments given as parametters
+ * @sum: sum of printed characters before the call
  *
+ * Return: Returns the sum of printed characters after the call
  */
-int case_per(va_list args, int sum)
+int case_per(va_list args __attribute__((unused)), int sum)
 {
 	write(1, "%", 1);
 	sum++;
@@ -42,7 +60,11 @@ int case_per(va_list args, int sum)
 }
 
 /**
+ * case_int - Handles case flag c in our printf
+ * @args: list of arguments given as parametters
+ * @sum: sum of printed characters before the call
  *
+ * Return: Returns the sum of printed characters after the call
  */
 int case_int(va_list args, int sum)
 {

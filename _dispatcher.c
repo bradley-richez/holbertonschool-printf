@@ -4,7 +4,11 @@
 #include "main.h"
 
 /**
+ * dispatcher - chooses in a list witch function is appropriate
+ * for a given flag
+ * @s: the flag we verrify
  *
+ * Return: Returns a pointer to the appropriate function.
  */
 int (*dispatcher(char s))(va_list, int)
 {
@@ -22,9 +26,9 @@ int (*dispatcher(char s))(va_list, int)
 	{
 		if (s == list[i].flag)
 		{
-			return(list[i].handler);
+			return (list[i].handler);
 		}
 		i++;
 	}
-	return (NULL);
+    return (NULL);
 }
