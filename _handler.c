@@ -33,12 +33,12 @@ int case_str(va_list args, int sum)
 	int len;
 
 	str = va_arg(args, char *);
-    if (str == NULL)
-    {
-        write(1, "(null)", 6);
-        sum += 6;
-        return (sum);
-    }
+	if (str == NULL)
+	{
+		write(1, "(null)", 6);
+		sum += 6;
+		return (sum);
+	}
 	len = _strlen(str);
 	write(1, str, len);
 	sum += len;

@@ -20,7 +20,7 @@ int _printf(const char *format, ...)
 	int nullflag;
 
 	if (format == NULL)
-        return (-1);
+		return (-1);
 	nullflag = null_flag(format);
 	if (nullflag == 1)
 		return (-1);
@@ -31,11 +31,11 @@ int _printf(const char *format, ...)
 		{
 			flag.flag = format[i + 1];
 			flag.handler = dispatcher(flag.flag);
-            if (flag.handler != NULL)
-            {
+			if (flag.handler != NULL)
+			{
 				printsum = flag.handler(args, printsum);
 				i++;
-            }
+			}
 			else
 			{
 				write(1, &format[i], 1);

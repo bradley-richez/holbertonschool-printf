@@ -30,5 +30,5 @@ int (*dispatcher(char s))(va_list, int)
 		}
 		i++;
 	}
-    return (NULL);
+	return (NULL);
 }
