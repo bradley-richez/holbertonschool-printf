@@ -4,7 +4,8 @@
 #include "main.h"
 
 /**
- * _printf - prints
+ * _printf - prints the string passed as parametter
+ * can also print variables using flags
  * @format: string given as a parametter
  * @...: variadic function indicator
  *
